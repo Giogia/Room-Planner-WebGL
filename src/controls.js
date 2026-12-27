@@ -1,5 +1,6 @@
 'use strict';
 
+import _ from 'lodash';
 import {camera, app, raycaster} from "./app.js";
 import utils from "./maths/Utils.js";
 

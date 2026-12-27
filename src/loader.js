@@ -7,25 +7,33 @@ import GlbParser from "./glb/glbParser.js"
 import GlbLoader from "./glb/glbLoader.js";
 import utils from "./maths/Utils";
 
-// let jsonUrl = 'http://localhost:3000/';
-let jsonUrl = 'https://room-planner-webgl.herokuapp.com/';
+const dbUrl = './db.json';
+let dbPromise = null;
 
+function loadDb() {
+    if (!dbPromise) {
+        dbPromise = fetch(dbUrl).then(response => {
+            if (!response.ok) {
+                throw new Error(`Failed to load ${dbUrl}: ${response.status} ${response.statusText}`);
+            }
+            return response.json();
+        });
+    }
+    return dbPromise;
+}
 
 export async function loadJson(name){
-
-    let response = await fetch(jsonUrl + name.toString());
-    return (await response).json();
+    const db = await loadDb();
+    const key = name.toString();
+    if (!(key in db)) {
+        throw new Error(`Key "${key}" not found in ${dbUrl}`);
+    }
+    return JSON.parse(JSON.stringify(db[key]));
 }
 
 
 export async function saveJson(name, data){
-
-    await fetch(jsonUrl + name.toString(),
-    {
-        method: 'put',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    })
+    // Static read-only demo: persistence is intentionally disabled.
 }
 
 

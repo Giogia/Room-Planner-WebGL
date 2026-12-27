@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import {importModel, loadJson, saveJson} from "./loader";
 import {scene} from "./app";
 import {draggableObjects} from "./controls";
