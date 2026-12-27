@@ -12,8 +12,7 @@ module.exports = {
         sourceMapFilename: '[file].map',
         devtoolModuleFilenameTemplate: 'webpack:///[resource-path]?[loaders]',
     },
-    mode: 'development',
-    watch: true,
+    mode: 'production',
     watchOptions: {
         ignored: /node_modules/
     }

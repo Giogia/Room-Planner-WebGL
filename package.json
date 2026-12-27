@@ -5,6 +5,8 @@
   "main": "build/app.js",
   "scripts": {
     "start": "node index.js",
+    "build": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
     "publish:demo": "webpack && gh-pages -d build"
   },
   "repository": {
