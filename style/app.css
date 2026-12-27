@@ -159,7 +159,7 @@ canvas{
     position: absolute;
     height: 100%;
     width: 25%;
-    padding: 0.5%;
+    padding: 8px;
     background: rgba(100, 100, 100, 0.5);
     z-index: 100;
 }
@@ -167,17 +167,19 @@ canvas{
 #search-form{
     position: relative;
     width: 100%;
+    flex-shrink: 0;
+    height: 40px;
 }
 
 #search-icon{
-    float: right;
-    vertical-align: middle;
+    flex-shrink: 0;
 }
 
 #search-input{
-    float: left;
+    flex: 1;
+    min-width: 0;
     height: 100%;
-    width: 100%;
+    box-sizing: border-box;
     background-color: transparent;
     border: none;
     outline: none;
@@ -189,6 +191,7 @@ canvas{
 }
 
 #search-message{
+    grid-column: 1 / -1;
     text-align: center;
     width: 100%;
     color: white;
@@ -198,23 +201,26 @@ canvas{
 
 #list{
     background: transparent;
-    height: max-content;
-    max-height: 100%;
-    overflow: scroll;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     border-radius: 5px;
-    margin-top: 1%;
+    margin-top: 8px;
 }
 
 ul {
-    margin: 1% 0 1% 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
     list-style: none;
     padding: 0;
 }
 
-li{
-    padding: 1%;
-    display: inline-block;
-    width: 48%;
+li {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
 }
 
 model-viewer{
